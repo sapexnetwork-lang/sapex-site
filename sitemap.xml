@@ -100,6 +100,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/us-iran-blockade-risks-gulf-escalation-as-regional-tensions-rise-20261129.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/us-iran-blockade-risks-gulf-escalation-as-regional-tensions-rise-20261129-c47d12d5.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/israeli-strike-on-gaza-msf-clinic-kills-two-staff-amid-escalating-tension-20261128.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
