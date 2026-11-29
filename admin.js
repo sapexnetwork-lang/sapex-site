@@ -3282,10 +3282,119 @@ async function refreshBlogPostsList() {
     });
 }
 
+// ============================================================
+// REELS: Instagram / TikTok / YouTube Shorts links shown as a preview band on the blog page.
+// Table `blog_reels` (see reels-setup.sql). The cover picture goes to the 'blog-images' bucket under reels/.
+// The bot copies the cover into the site repo and rebuilds blog.html; nothing is embedded from the platforms.
+// ============================================================
+let reelPendingFile = null;
+let reelsReady = false;
+
+function reelPlatform(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('instagram.com')) return 'instagram';
+    if (u.includes('tiktok.com')) return 'tiktok';
+    if (u.includes('youtube.com') || u.includes('youtu.be')) return 'youtube';
+    return 'link';
+}
+const REEL_PLATFORM_LABEL = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', link: 'Link' };
+
+function reelsInit() {
+    if (reelsReady) return;
+    reelsReady = true;
+    document.getElementById('reel-form-image').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        reelPendingFile = file || null;
+        const box = document.getElementById('reel-form-preview');
+        if (!file) { box.style.display = 'none'; return; }
+        const img = box.querySelector('img');
+        img.src = URL.createObjectURL(file);
+        box.style.display = 'block';
+    });
+    document.getElementById('reel-add-btn').addEventListener('click', reelAdd);
+}
+
+async function reelAdd() {
+    const status = document.getElementById('reel-form-status');
+    const btn = document.getElementById('reel-add-btn');
+    const url = document.getElementById('reel-form-url').value.trim();
+    const title = document.getElementById('reel-form-title').value.trim();
+    if (!/^https:\/\//i.test(url)) { status.textContent = 'Paste the full reel link (it starts with https://).'; return; }
+    if (!title) { status.textContent = 'Add a short caption.'; return; }
+    if (!reelPendingFile) { status.textContent = 'Choose a cover picture.'; return; }
+    btn.disabled = true; status.textContent = 'Uploading...';
+    try {
+        const file = await blogCompressImage(reelPendingFile, 720, 0.85);
+        const ext = (file.name.split('.').pop() || 'webp').toLowerCase();
+        const path = `reels/${Date.now()}.${ext}`;
+        const { error: upErr } = await sb.storage.from('blog-images').upload(path, file, { upsert: false, cacheControl: '31536000' });
+        if (upErr) throw new Error('Image upload failed: ' + upErr.message);
+        const thumbUrl = sb.storage.from('blog-images').getPublicUrl(path).data.publicUrl;
+        const { data: top } = await sb.from('blog_reels').select('sort_order').order('sort_order', { ascending: false }).limit(1);
+        const nextOrder = ((top && top[0] && top[0].sort_order) || 0) + 1;
+        const { error } = await sb.from('blog_reels').insert({ url, title, platform: reelPlatform(url), thumb_url: thumbUrl, active: true, sort_order: nextOrder });
+        if (error) throw new Error(error.message);
+        document.getElementById('reel-form-url').value = '';
+        document.getElementById('reel-form-title').value = '';
+        document.getElementById('reel-form-image').value = '';
+        document.getElementById('reel-form-preview').style.display = 'none';
+        reelPendingFile = null;
+        status.textContent = '';
+        showToast('Reel added. It will be on the blog within about 10 minutes.');
+        logAction('blog_reel_added', url);
+        refreshReelsList();
+    } catch (e) {
+        status.textContent = e.message || 'Could not add the reel.';
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function refreshReelsList() {
+    const box = document.getElementById('reel-list');
+    const { data, error } = await sb.from('blog_reels').select('*').order('sort_order', { ascending: false }).order('created_at', { ascending: false });
+    if (error) { box.innerHTML = `<p class="tab-hint" style="padding:14px;margin:0;">${escapeHtml(error.message)} (run reels-setup.sql in Supabase first)</p>`; return; }
+    if (!data || !data.length) { box.innerHTML = '<p class="tab-hint" style="padding:14px;margin:0;">No reels yet. Add the first one above.</p>'; return; }
+    box.innerHTML = `<table class="admin-table"><thead><tr><th>Cover</th><th>Caption</th><th>Platform</th><th>Status</th><th>Action</th></tr></thead><tbody>` + data.map(r => `
+        <tr data-reel-id="${r.id}">
+            <td><img src="${escapeHtml(r.thumb_url || '')}" alt="" style="width:46px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;"></td>
+            <td style="max-width:320px;"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title || r.url)}</a></td>
+            <td>${escapeHtml(REEL_PLATFORM_LABEL[r.platform] || 'Link')}</td>
+            <td><span class="status-badge ${r.active ? 'status-active' : 'status-redeemed'}">${r.active ? 'Shown' : 'Hidden'}</span></td>
+            <td style="white-space:nowrap;">
+                <button class="btn-ghost-small reel-toggle-btn" style="width:auto;margin-top:0;display:inline-flex;">${r.active ? 'Hide' : 'Show'}</button>
+                <button class="btn-danger-small reel-delete-btn" style="margin-left:6px;">Delete</button>
+            </td>
+        </tr>`).join('') + '</tbody></table>';
+    box.querySelectorAll('tr[data-reel-id]').forEach(row => {
+        const id = Number(row.dataset.reelId);
+        const reel = data.find(r => r.id === id);
+        row.querySelector('.reel-toggle-btn').addEventListener('click', async () => {
+            const { error: e2 } = await sb.from('blog_reels').update({ active: !reel.active }).eq('id', id);
+            if (e2) { showToast('Failed: ' + e2.message, true); return; }
+            logAction('blog_reel_toggled', String(id));
+            refreshReelsList();
+        });
+        row.querySelector('.reel-delete-btn').addEventListener('click', async () => {
+            if (!confirm('Delete this reel from the blog? This cannot be undone.')) return;
+            const { error: e3 } = await sb.from('blog_reels').delete().eq('id', id);
+            if (e3) { showToast('Failed to delete: ' + e3.message, true); return; }
+            const marker = '/blog-images/';
+            const u = reel.thumb_url || '';
+            if (u.includes(marker)) { try { await sb.storage.from('blog-images').remove([decodeURIComponent(u.split(marker)[1].split('?')[0])]); } catch (e) { /* best effort */ } }
+            logAction('blog_reel_deleted', String(id));
+            showToast('Reel deleted.');
+            refreshReelsList();
+        });
+    });
+}
+
 async function loadBlogTab() {
     blogResetForm();
     await refreshBlogPostsList();
     bdLoad();
+    reelsInit();
+    refreshReelsList();
 }
 
 // ============================================================

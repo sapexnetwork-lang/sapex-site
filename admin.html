@@ -584,6 +584,26 @@
                 </div>
             </div>
 
+            <!-- ===== REELS (Instagram / TikTok links shown as a preview band on the blog page) ===== -->
+            <div class="tab-header" style="margin-top:28px;"><h1>Blog: Reels (Instagram / TikTok)</h1></div>
+            <p class="tab-hint" style="margin-top:-16px;">Paste the link to a reel, add a short caption and a cover picture (a screenshot of the video's first frame works best, tall 9:16). The blog shows a small preview band; a click opens the reel on Instagram or TikTok. Nothing is embedded, so the page stays fast. Live on the blog within about 10 minutes.</p>
+            <div class="card">
+                <label class="ad-field-label">Reel link (Instagram, TikTok or YouTube Shorts)</label>
+                <input type="url" id="reel-form-url" class="input-field" style="width:100%;max-width:520px;" placeholder="https://www.instagram.com/reel/...">
+                <label class="ad-field-label" style="margin-top:12px;display:block;">Caption (short, max about 80 characters)</label>
+                <input type="text" id="reel-form-title" class="input-field" maxlength="90" style="width:100%;max-width:520px;" placeholder="e.g. Five things that moved markets today">
+                <label class="ad-field-label" style="margin-top:12px;display:block;">Cover picture</label>
+                <input type="file" id="reel-form-image" accept="image/*" class="input-field" style="width:100%;max-width:320px;">
+                <div id="reel-form-preview" style="margin-top:10px;display:none;">
+                    <img src="" alt="" style="width:108px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);display:block;">
+                </div>
+                <div style="margin-top:14px;">
+                    <button id="reel-add-btn" class="btn-primary-small"><i class="fa-solid fa-plus"></i> Add Reel</button>
+                    <span id="reel-form-status" style="margin-left:12px;font-size:0.85rem;color:var(--text-muted);"></span>
+                </div>
+            </div>
+            <div id="reel-list" class="card" style="padding:0;overflow-x:auto;margin-top:12px;"><p class="tab-hint" style="padding:14px;margin:0;">Loading reels...</p></div>
+
             <div class="tab-header" style="margin-top:28px;"><h1>All Posts</h1></div>
             <p class="tab-hint" style="margin-top:-16px;">Both manually-added and bot-generated posts, newest first.</p>
             <div class="card" style="padding:0;overflow-x:auto;">
@@ -857,6 +877,6 @@
 
 <div id="admin-toast" class="admin-toast"></div>
 
-<script src="admin.js?v=7"></script>
+<script src="admin.js?v=8"></script>
 </body>
 </html>
