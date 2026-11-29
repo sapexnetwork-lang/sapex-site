@@ -3385,12 +3385,92 @@ async function refreshReelsList() {
     });
 }
 
+// ============================================================
+// ARTICLE TOPICS: subjects the bot writes about before it goes back to its normal story selection.
+// Table `article_topics` (see topics-setup.sql). Statuses: pending (waiting) -> used (written) | failed (not written).
+// ============================================================
+let topicsReady = false;
+const TOPIC_DESK_LABEL = { any: 'Any', geo: 'Military & geopolitics', crypto: 'Crypto', gaming: 'Gaming & social' };
+
+function topicsInit() {
+    if (topicsReady) return;
+    topicsReady = true;
+    document.getElementById('topic-add-btn').addEventListener('click', topicAdd);
+}
+
+async function topicAdd() {
+    const status = document.getElementById('topic-form-status');
+    const btn = document.getElementById('topic-add-btn');
+    const topic = document.getElementById('topic-form-text').value.trim().replace(/\s+/g, ' ');
+    const desk = document.getElementById('topic-form-desk').value;
+    const notes = document.getElementById('topic-form-notes').value.trim().replace(/\s+/g, ' ');
+    if (topic.length < 5) { status.textContent = 'Write the topic as a short phrase (at least 5 characters).'; return; }
+    btn.disabled = true; status.textContent = 'Saving...';
+    try {
+        const { error } = await sb.from('article_topics').insert({ topic, desk, notes: notes || null, status: 'pending' });
+        if (error) throw new Error(error.message);
+        document.getElementById('topic-form-text').value = '';
+        document.getElementById('topic-form-notes').value = '';
+        status.textContent = '';
+        showToast('Topic added. The bot writes it in its next article slot.');
+        logAction('article_topic_added', topic);
+        refreshTopicsList();
+    } catch (e) {
+        status.textContent = e.message || 'Could not add the topic.';
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function refreshTopicsList() {
+    const box = document.getElementById('topic-list');
+    const { data, error } = await sb.from('article_topics').select('*').order('created_at', { ascending: false }).limit(60);
+    if (error) { box.innerHTML = `<p class="tab-hint" style="padding:14px;margin:0;">${escapeHtml(error.message)} (run topics-setup.sql in Supabase first)</p>`; return; }
+    if (!data || !data.length) { box.innerHTML = '<p class="tab-hint" style="padding:14px;margin:0;">No topics yet. The bot is picking stories as normal.</p>'; return; }
+    const badge = (s) => s === 'pending' ? ['status-active', 'Waiting'] : s === 'used' ? ['status-redeemed', 'Written'] : ['status-redeemed', 'Not written'];
+    box.innerHTML = `<table class="admin-table"><thead><tr><th>Topic</th><th>Section</th><th>Status</th><th>Added</th><th>Action</th></tr></thead><tbody>` + data.map(t => {
+        const [cls, label] = badge(t.status);
+        const note = t.status === 'failed' && t.result_note ? `<div class="tab-hint" style="margin:4px 0 0;">${escapeHtml(t.result_note)}</div>` : '';
+        const angle = t.notes ? `<div class="tab-hint" style="margin:4px 0 0;">Angle: ${escapeHtml(t.notes)}</div>` : '';
+        return `
+        <tr data-topic-id="${t.id}">
+            <td style="max-width:380px;">${escapeHtml(t.topic)}${angle}${note}</td>
+            <td>${escapeHtml(TOPIC_DESK_LABEL[t.desk] || 'Any')}</td>
+            <td><span class="status-badge ${cls}">${label}</span></td>
+            <td>${t.created_at ? new Date(t.created_at).toLocaleDateString() : ''}</td>
+            <td style="white-space:nowrap;">
+                ${t.status === 'failed' ? '<button class="btn-ghost-small topic-retry-btn" style="width:auto;margin-top:0;display:inline-flex;">Retry</button>' : ''}
+                <button class="btn-danger-small topic-delete-btn" style="margin-left:6px;">Delete</button>
+            </td>
+        </tr>`;
+    }).join('') + '</tbody></table>';
+    box.querySelectorAll('tr[data-topic-id]').forEach(row => {
+        const id = Number(row.dataset.topicId);
+        const retry = row.querySelector('.topic-retry-btn');
+        if (retry) retry.addEventListener('click', async () => {
+            const { error: e2 } = await sb.from('article_topics').update({ status: 'pending', attempts: 0, result_note: null }).eq('id', id);
+            if (e2) { showToast('Failed: ' + e2.message, true); return; }
+            logAction('article_topic_retry', String(id));
+            refreshTopicsList();
+        });
+        row.querySelector('.topic-delete-btn').addEventListener('click', async () => {
+            if (!confirm('Delete this topic?')) return;
+            const { error: e3 } = await sb.from('article_topics').delete().eq('id', id);
+            if (e3) { showToast('Failed to delete: ' + e3.message, true); return; }
+            logAction('article_topic_deleted', String(id));
+            refreshTopicsList();
+        });
+    });
+}
+
 async function loadBlogTab() {
     blogResetForm();
     await refreshBlogPostsList();
     bdLoad();
     reelsInit();
     refreshReelsList();
+    topicsInit();
+    refreshTopicsList();
 }
 
 // ============================================================

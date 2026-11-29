@@ -541,7 +541,29 @@
                 </div>
             </div>
 
-            <div class="tab-header"><h1 id="blog-form-heading">Blog: Add a Post</h1></div>
+            <!-- ===== ARTICLE TOPICS (the bot writes these first; empty = normal news selection) ===== -->
+            <div class="tab-header"><h1>Blog: Article Topics for the Bot</h1></div>
+            <p class="tab-hint" style="margin-top:-16px;">Add a subject and the bot writes an article about it in its next article slot (within about 2 hours). Topics are used oldest first, one per article, and each one still counts toward the 10 articles a day. If no topic is waiting, the bot picks stories as normal. The article is built from real news, so the topic must be something recent outlets are covering (for example "Taiwan chip export rules"). If the bot cannot find enough sources after 3 tries, the topic is marked "Not written" and you can retry it or delete it. Articles still go to the Review Queue first if draft mode is on.</p>
+            <div class="card">
+                <label class="ad-field-label">Topic (a short phrase, 5 to 160 characters)</label>
+                <input type="text" id="topic-form-text" class="input-field" maxlength="160" style="width:100%;max-width:620px;" placeholder="e.g. Taiwan chip export rules after the new US ruling">
+                <label class="ad-field-label" style="margin-top:12px;display:block;">Section</label>
+                <select id="topic-form-desk" class="input-field" style="width:260px;">
+                    <option value="any">Any (the slot's section)</option>
+                    <option value="geo">Military &amp; geopolitics</option>
+                    <option value="crypto">Crypto</option>
+                    <option value="gaming">Gaming &amp; social</option>
+                </select>
+                <label class="ad-field-label" style="margin-top:12px;display:block;">Angle or notes for the writer (optional, max 300 characters)</label>
+                <textarea id="topic-form-notes" class="ad-html-override" maxlength="300" style="width:100%;max-width:620px;min-height:50px;" placeholder="e.g. Focus on what it means for chip makers in Asia"></textarea>
+                <div style="margin-top:14px;">
+                    <button id="topic-add-btn" class="btn-primary-small"><i class="fa-solid fa-plus"></i> Add Topic</button>
+                    <span id="topic-form-status" style="margin-left:12px;font-size:0.85rem;color:var(--text-muted);"></span>
+                </div>
+            </div>
+            <div id="topic-list" class="card" style="padding:0;overflow-x:auto;margin-top:12px;"><p class="tab-hint" style="padding:14px;margin:0;">Loading topics...</p></div>
+
+            <div class="tab-header" style="margin-top:28px;"><h1 id="blog-form-heading">Blog: Add a Post</h1></div>
             <p class="tab-hint">Manually-added posts show up here and on the live blog within a few minutes. Social_bot.py's reconcile loop picks up any change to this table and republishes the site automatically. Bot-written posts also land in the table below, editable the same way.</p>
 
             <div class="card">
@@ -877,6 +899,6 @@
 
 <div id="admin-toast" class="admin-toast"></div>
 
-<script src="admin.js?v=9"></script>
+<script src="admin.js?v=10"></script>
 </body>
 </html>
