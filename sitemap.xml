@@ -100,6 +100,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/israeli-strike-on-gaza-msf-clinic-kills-two-staff-amid-escalating-tension-20261128.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/israeli-strike-on-gaza-msf-clinic-kills-two-staff-amid-escalating-tension-20261128-83e6be7f.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/world-liberty-financial-spotlight-wlfi-reaches-market-cap-rank-87-20261128.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
