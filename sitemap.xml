@@ -100,6 +100,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/saudi-led-coalition-strikes-yemen-ports-as-houthis-threaten-red-sea-shipping-20261129.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/saudi-led-coalition-strikes-yemen-ports-as-houthis-threaten-red-sea-shipping-20261129-de5f7183.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/russia-claims-1-246-drones-downed-as-zelenskyy-signals-ceasefire-terms-20261129.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
