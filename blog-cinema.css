@@ -82,6 +82,11 @@
 .bcx-reel__bg, .bcx-reel__bg img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .bcx-reel__bg { background: linear-gradient(160deg, #3a1a6e, #0f0a1c); }
 .bcx-reel__bg img { object-fit: cover; }
+/* hover preview: a tiny muted clip, fetched only when the pointer is over the card (blog-cinema.js) */
+.bcx-reel__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .18s; pointer-events: none; }
+.bcx-reel.is-playing .bcx-reel__v { opacity: 1; }
+.bcx-reel__play { transition: opacity .18s; }
+.bcx-reel.is-playing .bcx-reel__play { opacity: 0; }
 .bcx-reel__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,7,21,0) 48%, rgba(12,7,21,.94)); }
 .bcx-reel__ig { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 9px; background: rgba(12,7,21,.72); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
 .bcx-reel__play { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(255,255,255,.95); color: #15102a; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; padding-left: 3px; }

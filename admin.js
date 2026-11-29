@@ -3284,8 +3284,8 @@ async function refreshBlogPostsList() {
 
 // ============================================================
 // REELS: Instagram / TikTok / YouTube Shorts links shown as a preview band on the blog page.
-// Table `blog_reels` (see reels-setup.sql). The cover picture goes to the 'blog-images' bucket under reels/.
-// The bot copies the cover into the site repo and rebuilds blog.html; nothing is embedded from the platforms.
+// Table `blog_reels` (see reels-setup.sql). The video goes to the private 'reel-uploads' bucket (temporary).
+// The bot cuts a 10 s clip + poster into the site repo, deletes the upload and rebuilds blog.html. Nothing is embedded from the platforms.
 // ============================================================
 let reelPendingFile = null;
 let reelsReady = false;
@@ -3307,8 +3307,7 @@ function reelsInit() {
         reelPendingFile = file || null;
         const box = document.getElementById('reel-form-preview');
         if (!file) { box.style.display = 'none'; return; }
-        const img = box.querySelector('img');
-        img.src = URL.createObjectURL(file);
+        box.querySelector('video').src = URL.createObjectURL(file);
         box.style.display = 'block';
     });
     document.getElementById('reel-add-btn').addEventListener('click', reelAdd);
@@ -3321,26 +3320,25 @@ async function reelAdd() {
     const title = document.getElementById('reel-form-title').value.trim();
     if (!/^https:\/\//i.test(url)) { status.textContent = 'Paste the full reel link (it starts with https://).'; return; }
     if (!title) { status.textContent = 'Add a short caption.'; return; }
-    if (!reelPendingFile) { status.textContent = 'Choose a cover picture.'; return; }
-    btn.disabled = true; status.textContent = 'Uploading...';
+    if (!reelPendingFile) { status.textContent = 'Choose the reel video file.'; return; }
+    if (reelPendingFile.size > 50 * 1024 * 1024) { status.textContent = 'That video is over 50 MB. Export a smaller version (for example 720p) and try again.'; return; }
+    btn.disabled = true; status.textContent = 'Uploading the video...';
     try {
-        const file = await blogCompressImage(reelPendingFile, 720, 0.85);
-        const ext = (file.name.split('.').pop() || 'webp').toLowerCase();
-        const path = `reels/${Date.now()}.${ext}`;
-        const { error: upErr } = await sb.storage.from('blog-images').upload(path, file, { upsert: false, cacheControl: '31536000' });
-        if (upErr) throw new Error('Image upload failed: ' + upErr.message);
-        const thumbUrl = sb.storage.from('blog-images').getPublicUrl(path).data.publicUrl;
+        const ext = ((reelPendingFile.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '')) || 'mp4';
+        const path = `${Date.now()}.${ext}`;
+        const { error: upErr } = await sb.storage.from('reel-uploads').upload(path, reelPendingFile, { upsert: false, contentType: reelPendingFile.type || 'video/mp4' });
+        if (upErr) throw new Error('Video upload failed: ' + upErr.message);
         const { data: top } = await sb.from('blog_reels').select('sort_order').order('sort_order', { ascending: false }).limit(1);
         const nextOrder = ((top && top[0] && top[0].sort_order) || 0) + 1;
-        const { error } = await sb.from('blog_reels').insert({ url, title, platform: reelPlatform(url), thumb_url: thumbUrl, active: true, sort_order: nextOrder });
-        if (error) throw new Error(error.message);
+        const { error } = await sb.from('blog_reels').insert({ url, title, platform: reelPlatform(url), media_path: path, active: true, sort_order: nextOrder });
+        if (error) { await sb.storage.from('reel-uploads').remove([path]); throw new Error(error.message); }
         document.getElementById('reel-form-url').value = '';
         document.getElementById('reel-form-title').value = '';
         document.getElementById('reel-form-image').value = '';
         document.getElementById('reel-form-preview').style.display = 'none';
         reelPendingFile = null;
         status.textContent = '';
-        showToast('Reel added. It will be on the blog within about 10 minutes.');
+        showToast('Reel added. The bot makes the 10-second clip and it is on the blog within about 10 minutes.');
         logAction('blog_reel_added', url);
         refreshReelsList();
     } catch (e) {
@@ -3357,7 +3355,7 @@ async function refreshReelsList() {
     if (!data || !data.length) { box.innerHTML = '<p class="tab-hint" style="padding:14px;margin:0;">No reels yet. Add the first one above.</p>'; return; }
     box.innerHTML = `<table class="admin-table"><thead><tr><th>Cover</th><th>Caption</th><th>Platform</th><th>Status</th><th>Action</th></tr></thead><tbody>` + data.map(r => `
         <tr data-reel-id="${r.id}">
-            <td><img src="${escapeHtml(r.thumb_url || '')}" alt="" style="width:46px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;"></td>
+            <td>${r.thumb_url ? `<img src="${escapeHtml(r.thumb_url)}" alt="" style="width:46px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;">` : '<span class="tab-hint" style="margin:0;">Processing...</span>'}</td>
             <td style="max-width:320px;"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title || r.url)}</a></td>
             <td>${escapeHtml(REEL_PLATFORM_LABEL[r.platform] || 'Link')}</td>
             <td><span class="status-badge ${r.active ? 'status-active' : 'status-redeemed'}">${r.active ? 'Shown' : 'Hidden'}</span></td>
@@ -3379,9 +3377,7 @@ async function refreshReelsList() {
             if (!confirm('Delete this reel from the blog? This cannot be undone.')) return;
             const { error: e3 } = await sb.from('blog_reels').delete().eq('id', id);
             if (e3) { showToast('Failed to delete: ' + e3.message, true); return; }
-            const marker = '/blog-images/';
-            const u = reel.thumb_url || '';
-            if (u.includes(marker)) { try { await sb.storage.from('blog-images').remove([decodeURIComponent(u.split(marker)[1].split('?')[0])]); } catch (e) { /* best effort */ } }
+            if (reel.media_path) { try { await sb.storage.from('reel-uploads').remove([reel.media_path]); } catch (e) { /* best effort */ } }
             logAction('blog_reel_deleted', String(id));
             showToast('Reel deleted.');
             refreshReelsList();
