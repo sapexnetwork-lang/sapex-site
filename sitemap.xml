@@ -100,6 +100,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/void-breaker-arrives-on-game-pass-as-digital-models-shift-20261129.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/void-breaker-arrives-on-game-pass-as-digital-models-shift-20261129-23101cb6.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/north-korea-russia-military-supply-lines-face-friction-over-regional-diplomacy-20261129.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
