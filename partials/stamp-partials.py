@@ -32,7 +32,7 @@ PAGES = [
     "ai-trading-signals.html", "geopolitical-risk-ai.html", "market-size-ai.html",
     "digital-assets-ai.html", "prediction-arena.html", "conflict-map.html",
     "wanted-list.html", "event-forecasts.html", "economic-calendar.html",
-    "about.html", "blog.html", "methodology.html", "risk-disclosure.html",
+    "about.html", "blog.html", "methodology.html", "risk-disclosure.html", "partners.html",
 ]
 
 NAV_MARK = re.compile(r"<!-- NAV:START.*?-->.*?<!-- NAV:END -->", re.S)

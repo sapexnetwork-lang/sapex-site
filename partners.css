@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Partners page. Uses the site tokens from styles.css (purple dark, lime accent).
+   Everything is prefixed pt- so nothing else on the site is affected.
+   ========================================================================== */
+
+/* Scroll-in is only hidden when JS has switched it on (class set in <head>). */
+.pt-js .pt-rise { opacity: 0; transform: translateY(18px); }
+.pt-js .pt-rise.pt-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-soft), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+
+/* ---------- Hero ---------- */
+.pt-hero { position: relative; overflow: hidden; }
+.pt-hero .hero__inner { position: relative; z-index: 1; }
+.pt-net { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .55; }
+.pt-net svg { width: 100%; height: 100%; display: block; }
+.pt-link { stroke: var(--brand-lime); stroke-opacity: .5; stroke-width: 1.2; stroke-dasharray: 4 8; animation: pt-dash 2.6s linear infinite; }
+.pt-link--faint { stroke-opacity: .18; animation-duration: 4s; }
+.pt-node { fill: var(--panel-2); stroke: var(--brand-lime); stroke-width: 1.6; }
+.pt-core { fill: var(--brand-lime); }
+.pt-core-ring { fill: none; stroke: var(--brand-lime); stroke-width: 1.4; }
+.pt-pulse { fill: none; stroke: var(--brand-lime); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: pt-pulse 3.2s ease-out infinite; }
+.pt-pulse--2 { animation-delay: 1.6s; }
+.pt-sat { transform-box: fill-box; transform-origin: center; animation: pt-float 7s ease-in-out infinite; }
+.pt-sat:nth-of-type(2n) { animation-duration: 9s; animation-delay: -3s; }
+.pt-sat:nth-of-type(3n) { animation-duration: 8s; animation-delay: -5s; }
+@keyframes pt-dash { to { stroke-dashoffset: -48; } }
+@keyframes pt-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes pt-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+/* ---------- Section heads ---------- */
+.pt-head { margin-bottom: 32px; max-width: 720px; }
+.pt-note { color: var(--text-3); font-size: .92rem; line-height: 1.6; }
+
+/* ---------- Partner cards ---------- */
+.pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.pt-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+  transition: border-color .25s var(--ease-soft), transform .25s var(--ease), box-shadow .25s var(--ease-soft);
+}
+.pt-card:hover { border-color: var(--brand-lime); transform: translateY(-4px); box-shadow: 0 14px 44px rgba(228, 233, 50, .10); }
+.pt-card__icon {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--brand-lime) 12%, transparent); color: var(--brand-lime); font-size: 1.15rem;
+}
+.pt-tag { align-self: flex-start; font: 500 .74rem/1 var(--font-mono); letter-spacing: .04em; color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.pt-card h3 { font: 600 1.2rem/1.3 var(--font-display); color: var(--text-1); }
+.pt-card h3 a { color: inherit; text-decoration: none; background: linear-gradient(var(--brand-lime), var(--brand-lime)) 0 100% / 0 2px no-repeat; transition: background-size .3s var(--ease-soft); }
+.pt-card h3 a:hover, .pt-card h3 a:focus-visible { background-size: 100% 2px; }
+.pt-card p { color: var(--text-2); line-height: 1.65; font-size: .96rem; }
+.pt-card__go { margin-top: auto; padding-top: 6px; color: var(--brand-lime); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.pt-card__go i { transition: transform .25s var(--ease); }
+.pt-card__go:hover i { transform: translateX(4px); }
+
+.pt-card--open { border-style: dashed; background: transparent; }
+.pt-card--open .pt-card__icon { transition: transform .5s var(--ease); }
+.pt-card--open:hover .pt-card__icon { transform: rotate(90deg); }
+
+/* ---------- Ways to partner ---------- */
+.pt-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.pt-way { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.pt-way i { color: var(--brand-lime); font-size: 1.3rem; margin-bottom: 14px; display: block; }
+.pt-way h3 { font: 600 1.1rem/1.3 var(--font-display); margin-bottom: 8px; }
+.pt-way p { color: var(--text-2); line-height: 1.65; font-size: .95rem; }
+
+/* ---------- Standards ---------- */
+.pt-checks { list-style: none; display: grid; gap: 12px; max-width: 760px; }
+.pt-checks li { display: flex; gap: 14px; align-items: flex-start; color: var(--text-2); line-height: 1.6; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 16px; }
+.pt-checks i { color: var(--green); margin-top: 4px; }
+
+/* ---------- Steps (a real sequence, so numbered) ---------- */
+.pt-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; position: relative; }
+.pt-step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: relative; }
+.pt-step b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-lime); color: var(--text-on-accent); font: 700 .95rem var(--font-mono); margin-bottom: 12px; }
+.pt-step h3 { font: 600 1.05rem/1.3 var(--font-display); margin-bottom: 6px; }
+.pt-step p { color: var(--text-2); font-size: .94rem; line-height: 1.6; }
+
+/* ---------- Contact ---------- */
+.pt-contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start; }
+.pt-contact__text p { color: var(--text-2); line-height: 1.7; margin-bottom: 14px; }
+.pt-mail { display: inline-flex; align-items: center; gap: 10px; color: var(--brand-lime); font: 500 1.05rem var(--font-mono); text-decoration: none; min-height: 44px; }
+.pt-mail:hover { text-decoration: underline; }
+.pt-form { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: grid; gap: 16px; }
+.pt-field { display: grid; gap: 6px; }
+.pt-field label { font-size: .86rem; color: var(--text-2); }
+.pt-field input, .pt-field select, .pt-field textarea {
+  width: 100%; background: var(--void); color: var(--text-1); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; font: inherit; min-height: 46px;
+}
+.pt-field textarea { min-height: 120px; resize: vertical; }
+.pt-field input:focus-visible, .pt-field select:focus-visible, .pt-field textarea:focus-visible { outline: 2px solid var(--brand-lime); outline-offset: 1px; border-color: var(--brand-lime); }
+.pt-field input[aria-invalid="true"] { border-color: var(--red); }
+.pt-status { min-height: 1.4em; font-size: .92rem; color: var(--text-2); }
+.pt-status.is-error { color: var(--red); }
+.pt-status.is-ok { color: var(--green); }
+
+/* ---------- Disclosure ---------- */
+.pt-disclosure { max-width: 760px; margin: 0 auto; color: var(--text-3); font-size: .9rem; line-height: 1.7; text-align: center; }
+.pt-disclosure a { color: var(--text-2); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .pt-contact { grid-template-columns: 1fr; }
+  .pt-net { opacity: .28; }
+}
+@media (max-width: 520px) {
+  .pt-grid { grid-template-columns: 1fr; }
+  .pt-card, .pt-form { padding: 20px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pt-js .pt-rise { opacity: 1; transform: none; }
+  .pt-link, .pt-pulse, .pt-sat { animation: none; }
+  .pt-card, .pt-card:hover { transform: none; }
+}
