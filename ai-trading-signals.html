@@ -61,7 +61,8 @@
         { "@type": "Question", "name": "What trading signals does SaPEX NEXUS provide?", "acceptedAnswer": { "@type": "Answer", "text": "AI-generated BUY and SELL signals for 230+ crypto pairs including Bitcoin, Ethereum, Solana and XRP, plus 77+ major stocks including AAPL, TSLA, NVDA, MSFT and AMZN. Each signal includes entry price, take-profit target, stop-loss level, and an AI confidence score." } },
         { "@type": "Question", "name": "How often does the AI update trading signals?", "acceptedAnswer": { "@type": "Answer", "text": "Crypto markets are scanned every 5 minutes and stocks every 10 minutes. A scan only produces a signal when the model's rules line up, so some scans produce none." } },
         { "@type": "Question", "name": "What does the AI confidence score mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is a momentum-strength score from 50 to 99. The further the RSI reading is into oversold territory (for a BUY) or overbought territory (for a SELL), the higher it goes. It is not a probability of winning and not a guarantee of any outcome." } },
-        { "@type": "Question", "name": "How is signal accuracy tracked?", "acceptedAnswer": { "@type": "Answer", "text": "Every closed signal is scored automatically by the Terminal Accuracy Metric Matrix and rolled into a live, per-instrument accuracy rating you can inspect at any time no self-reported win rates." } }
+        { "@type": "Question", "name": "How is signal accuracy tracked?", "acceptedAnswer": { "@type": "Answer", "text": "Every signal ends as a win, a loss or expired, and is counted in a public ledger. The Track Record page shows the results by month and in batches of 100 closed signals, and lets you browse closed signals by asset. Inside the Terminal, results are also scored per instrument. The numbers are counted, not self-reported." } },
+        { "@type": "Question", "name": "Do stock signals work outside market hours?", "acceptedAnswer": { "@type": "Answer", "text": "Stock prices only change while the exchange is open. Outside trading hours the scan reads the last available prices, so treat a stock signal at night or at the weekend with extra care. Nothing here is financial advice." } }
       ]
     }
   ]
@@ -175,6 +176,15 @@
         <li><span>5-MIN</span>Crypto refresh</li>
         <li><span>10-MIN</span>Stock refresh</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- SHORT ANSWER -->
+  <section data-accent="blue" style="padding: 56px 0 12px;">
+    <div class="fx-narrow reveal">
+      <h2 class="fx-h2">What are AI crypto signals?</h2>
+      <p class="fx-lede">SaPEX NEXUS publishes AI crypto signals and stock signals: BUY or SELL calls for 230+ crypto pairs and 77+ stocks. Each one comes with an entry price, a take-profit, a stop-loss and a confidence score. A rule-based scanner creates them every 5 to 10 minutes, and every result is published on the <a href="track-record.html">Track Record</a>. Try them free for 15 days.</p>
+      <p class="fx-lede">The scanner is automated and runs around the clock on pairs such as BTC/USDT, ETH/USDT, SOL/USDT and XRP/USDT, plus other altcoins, and on stocks such as AAPL, TSLA, NVDA, MSFT and AMZN.</p>
     </div>
   </section>
 
@@ -352,7 +362,11 @@
       </div>
       <div class="faq__item reveal">
         <button class="faq__q" aria-expanded="false">How is signal accuracy tracked?<i class="fa-solid fa-chevron-down"></i></button>
-        <div class="faq__a"><p>Every closed signal is scored automatically by the Terminal Accuracy Metric Matrix and rolled into a live, per-instrument accuracy rating you can inspect at any time no self-reported win rates.</p></div>
+        <div class="faq__a"><p>Every signal ends as a win, a loss or expired, and is counted in a public ledger. The <a href="track-record.html">Track Record</a> page shows the results by month and in batches of 100 closed signals, and lets you browse closed signals by asset. Inside the Terminal, results are also scored per instrument. The numbers are counted, not self-reported.</p></div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q" aria-expanded="false">Do stock signals work outside market hours?<i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq__a"><p>Stock prices only change while the exchange is open. Outside trading hours the scan reads the last available prices, so treat a stock signal at night or at the weekend with extra care. Nothing here is financial advice.</p></div>
       </div>
     </div>
   </section>
