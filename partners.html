@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="styles.css?v=4">
 <link rel="stylesheet" href="pages.css?v=2">
 <link rel="stylesheet" href="pages-extra.css?v=1">
-<link rel="stylesheet" href="partners.css?v=1">
+<link rel="stylesheet" href="partners.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -209,7 +209,7 @@
       </div>
       <div class="pt-grid">
         <article class="pt-card pt-rise" style="--i:0">
-          <span class="pt-card__icon" aria-hidden="true"><i class="fa-solid fa-folder-tree"></i></span>
+          <a class="pt-logo" href="https://polymart.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="data:image/png;base64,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" alt="" width="56" height="56" loading="lazy" decoding="async"></a>
           <span class="pt-tag">Directory partner</span>
           <h3><a href="https://polymart.app" target="_blank" rel="noopener">Polymarket Tools Directory</a></h3>
           <p>A directory of tools for Polymarket and prediction-market users. Visit it to find research and trading tools, including SaPEX NEXUS.</p>
