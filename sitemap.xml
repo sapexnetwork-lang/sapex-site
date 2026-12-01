@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/israeli-defense-technology-and-the-evolving-military-dynamics-in-ukraine-20261201.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/israeli-defense-technology-and-the-evolving-military-dynamics-in-ukraine-20261201-6da1c0dc.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/kim-jong-un-begins-first-official-state-visit-to-china-since-1982-20261201.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
