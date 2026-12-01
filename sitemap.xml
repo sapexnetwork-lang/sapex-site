@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/estonia-closes-russian-border-for-six-months-amid-rising-nato-tensions-20261201.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/estonia-closes-russian-border-for-six-months-amid-rising-nato-tensions-20261201-bbc08a6a.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/bethesda-restructures-obsidian-as-xbox-shifts-strategy-toward-major-franchises-20261130.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
