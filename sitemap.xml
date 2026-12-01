@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/icc-member-states-gather-in-the-hague-to-counter-impending-us-sanctions-20261130.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/icc-member-states-gather-in-the-hague-to-counter-impending-us-sanctions-20261130-07bf2e08.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/us-forces-destroy-iranian-drone-boat-in-strait-of-hormuz-as-coastal-tension-esca-20261130.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
