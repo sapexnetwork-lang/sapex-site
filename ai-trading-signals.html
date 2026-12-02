@@ -30,6 +30,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="styles.css?v=4">
 <link rel="stylesheet" href="pages.css?v=1">
+<style>
+.tr-recent{max-width:640px;margin:20px auto 0;padding:0 var(--gutter);text-align:left}
+.tr-recent>p{color:var(--text-2);font-size:.92rem;margin:0 0 14px}
+.tr-recent ul{display:flex;flex-direction:column;gap:10px}
+.tr-recent li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--text-3);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.tr-recent li.w{border-left-color:var(--green)}.tr-recent li.l{border-left-color:var(--red)}
+.tr-recent b{color:#fff;font-family:var(--font-mono);font-size:.9rem}
+.tr-recent span{color:var(--text-3);font-size:.76rem;font-family:var(--font-mono)}
+.tr-recent em{font-style:normal;color:var(--text-2);font-size:.86rem;line-height:1.5}
+</style>
 
 <script type="application/ld+json">
 {
@@ -280,9 +290,7 @@
   <section data-accent="cyan" style="padding: 0 0 8px;">
     <div class="section__head" style="margin-bottom: 0;">
       <h2>Recent results</h2>
-<!--TR:RECENT:START-->
-<div class="tr-recent"><p>Latest closed signals (as of 2026-12-02 UTC). Every result, wins and losses, is listed on the <a href="track-record.html">track record</a>.</p><ul><li><strong>CRCLB/USDT BUY (LONG)</strong>, released 2026-12-02: entry 48.23, take-profit 48.55614093, stop-loss 48.06692953. It hit its stop-loss (loss), closed at 47.95.</li><li><strong>KAT/USDT BUY (LONG)</strong>, released 2026-12-02: entry 0.00294, take-profit 0.00294902, stop-loss 0.00293549. It hit its stop-loss (loss), closed at 0.00293.</li><li><strong>EUL/USDT BUY (LONG)</strong>, released 2026-12-02: entry 1.092, take-profit 1.14369633, stop-loss 1.06615184. It hit its stop-loss (loss), closed at 1.061.</li></ul></div>
-<!--TR:RECENT:END-->
+<!--TR:RECENT:START--><!--TR:RECENT:END-->
     </div>
   </section>
 
@@ -357,7 +365,7 @@
       </div>
       <div class="faq__item reveal">
         <button class="faq__q" aria-expanded="false">Are AI trading signals accurate?<i class="fa-solid fa-chevron-down"></i></button>
-        <div class="faq__a"><p>Not every signal wins. The <a href="track-record.html">Track Record</a> page publishes every result, including losses and expired signals, so you can see the real win rate instead of a claim. Nothing here is financial advice.</p></div>
+        <div class="faq__a"><p>Not every signal wins. The <a href="track-record.html">Track Record</a> page publishes every result, including losses and expired signals, so you can see the real win rate instead of a claim. Not sure what counts as a good number? See <a href="crypto-signals-win-rate.html">what is a good win rate for crypto signals</a>. Nothing here is financial advice.</p></div>
       </div>
       <div class="faq__item reveal">
         <button class="faq__q" aria-expanded="false">What trading signals does SaPEX NEXUS provide?<i class="fa-solid fa-chevron-down"></i></button>
