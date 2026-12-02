@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/trump-notes-turkiye-defense-deal-as-russian-daylight-strikes-hit-kyiv-20261202.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/trump-notes-turkiye-defense-deal-as-russian-daylight-strikes-hit-kyiv-20261202-08fe5287.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/china-tests-orbital-kinetic-space-weapon-in-low-earth-orbit-demonstration-20261202.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
