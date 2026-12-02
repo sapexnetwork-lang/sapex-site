@@ -427,3 +427,41 @@
     .blog-related-row__img { width: 84px; height: 84px; }
     .blog-related-row__title { font-size: 0.92rem; }
 }
+
+/* ==========================================================================
+   ARTICLE HEADER FIX (2026-12-02). CSS only, no markup change.
+   Article pages use the older header (brand, 4 links, Sign In) with the
+   shared fixed .nav from styles.css, but they do not load script.js, so:
+   (1) the nav never gets its solid "scrolled" background and the text under
+       it shows through, and the breadcrumb starts underneath the fixed bar;
+   (2) below 1024px the Sign In area is hidden and there is no burger.
+   Everything is scoped to a header that contains the article sign-in block,
+   so no other page changes.
+   ========================================================================== */
+.nav:has(#blog-auth-signedout),
+.nav:has(#blog-auth-signedin) {
+    background: rgba(12, 7, 21, 0.92);
+    border-bottom-color: var(--line, #372853);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.nav:has(#blog-auth-signedout) .nav__inner,
+.nav:has(#blog-auth-signedin) .nav__inner {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+/* Brand icon: same lime tile look as the rest of the site */
+.nav:has(#blog-auth-signedout) .nav__brand-mark {
+    background: var(--brand-lime, #E4E932);
+    color: var(--brand-purple, #371777);
+}
+.nav:has(#blog-auth-signedout) .nav__brand-text span { color: var(--brand-lime, #E4E932); }
+/* Keep Sign In / avatar visible on phones and tablets */
+.nav:has(#blog-auth-signedout) .nav__actions,
+.nav:has(#blog-auth-signedin) .nav__actions { display: flex; }
+/* Start the page below the fixed bar */
+main:has(> .blog-post) > .breadcrumb { padding-top: 92px; }
+@media (max-width: 640px) {
+    main:has(> .blog-post) > .breadcrumb { padding-top: 84px; }
+    .nav:has(#blog-auth-signedout) .nav__actions .btn { min-height: 38px; padding: 8px 16px; }
+}
