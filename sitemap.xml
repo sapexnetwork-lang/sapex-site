@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/china-tests-orbital-kinetic-space-weapon-in-low-earth-orbit-demonstration-20261202.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/china-tests-orbital-kinetic-space-weapon-in-low-earth-orbit-demonstration-20261202-8d892a78.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/israeli-defense-technology-and-the-evolving-military-dynamics-in-ukraine-20261201.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
