@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/us-appeals-court-clears-execution-of-fort-hood-shooter-nidal-hasan-20261203.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/us-appeals-court-clears-execution-of-fort-hood-shooter-nidal-hasan-20261203-6e55fb4b.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/warren-buffett-dies-at-96-as-business-leaders-honor-the-value-investing-pioneer-20261202.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
