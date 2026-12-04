@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/france-and-the-uk-host-40-nation-summit-targeting-russia-shadow-fleet-20261204.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/france-and-the-uk-host-40-nation-summit-targeting-russia-shadow-fleet-20261204-cf7bdca0.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/sony-opens-refurbished-playstation-5-pre-orders-amid-inventory-shortage-20261204.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
