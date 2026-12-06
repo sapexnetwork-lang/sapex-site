@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/balochistan-mine-attack-kills-eight-at-barrick-copper-project-20261206.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/balochistan-mine-attack-kills-eight-at-barrick-copper-project-20261206-df56ef21.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/how-investors-monitor-geopolitical-risk.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
