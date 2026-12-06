@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/unreleased-ai-models-expose-encryption-weaknesses-in-online-data-security-20261206.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/unreleased-ai-models-expose-encryption-weaknesses-in-online-data-security-20261206-9cf347b8.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/oil-chokepoints-suez-bab-el-mandeb-malacca.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
