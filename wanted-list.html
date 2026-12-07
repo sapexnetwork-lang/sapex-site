@@ -5,9 +5,9 @@
 <meta name="google-adsense-account" content="ca-pub-6755123054348120">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wanted List | SaPEX NEXUS</title>
-<meta name="description" content="A verified, human-approved map of public reward notices from governments and international bodies, with star levels based only on reward size and country-level pins.">
-<meta name="keywords" content="wanted list, bounty profiles, FBI wanted reward, reward programmes, verified sources, SaPEX NEXUS">
+<title>Wanted List: Official Reward Notices and Profiles | SaPEX NEXUS</title>
+<meta name="description" content="Browse public reward notices from governments and international bodies: names, countries, issuers and wanted levels, each with verified sources and a link to the conflict map.">
+<meta name="keywords" content="wanted list, most wanted list, FBI most wanted, reward for information, rewards for justice, bounty profiles, wanted by country, wanted terrorists, wanted criminals reward, reward programmes, verified sources, SaPEX NEXUS">
 <link rel="canonical" href="https://www.sapexnexus.com/wanted-list.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="/Assets/sapex-icon.png">
@@ -15,13 +15,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sapexnexus.com/wanted-list.html">
-<meta property="og:title" content="Wanted List | SaPEX NEXUS">
+<meta property="og:title" content="Wanted List: Official Reward Notices and Profiles | SaPEX NEXUS">
 <meta property="og:site_name" content="SaPEX NEXUS">
-<meta property="og:description" content="A verified, human-approved map of public reward notices from governments and international bodies, with star levels based only on reward size and country-level pins.">
+<meta property="og:description" content="Browse public reward notices from governments and international bodies: names, countries, issuers and wanted levels, each with verified sources and a link to the conflict map.">
 <meta property="og:image" content="https://www.sapexnexus.com/Assets/sapex-logo-share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wanted List | SaPEX NEXUS">
-<meta name="twitter:description" content="A verified, human-approved map of public reward notices from governments and international bodies, with star levels based only on reward size and country-level pins.">
+<meta name="twitter:title" content="Wanted List: Official Reward Notices and Profiles | SaPEX NEXUS">
+<meta name="twitter:description" content="Browse public reward notices from governments and international bodies: names, countries, issuers and wanted levels, each with verified sources and a link to the conflict map.">
 <meta name="twitter:image" content="https://www.sapexnexus.com/Assets/sapex-logo-share.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,6 +184,44 @@
   ]
 }
 </script>
+<style>
+/* Plain-HTML profile list. The cards between the WL:SSR markers are written by the bounty bot (bounty_bot.py), so edit the look here, not the markup there. */
+#profiles .wl-stamp { display: table; margin: 12px auto 0; font-size: .78rem; color: var(--text-3); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; }
+#profiles .wl-stamp b { color: var(--text-1); font-weight: 600; }
+#profiles .wl-block { margin-top: 38px; }
+#profiles .wl-h { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; margin-bottom: 4px; }
+#profiles .wl-note { color: var(--text-3); font-size: .9rem; margin-bottom: 16px; max-width: 70ch; }
+#profiles ul { list-style: none; }
+#profiles .wl-wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#profiles .wl-pcard { min-width: 0; }
+#profiles .wl-pcard a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color .15s ease; }
+#profiles .wl-pcard a:hover, #profiles .wl-pcard a:focus-visible { border-color: var(--brand-lime); outline: none; }
+#profiles .wl-pcard__ph { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: 8px; overflow: hidden; background: var(--panel-2); }
+#profiles .wl-pcard__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#profiles .wl-nophoto { display: grid; place-items: center; width: 100%; height: 100%; color: var(--text-3); font-size: 2.2rem; }
+#profiles .wl-pcard__ph b { position: absolute; left: 8px; top: 8px; font: 700 .62rem var(--font-mono); letter-spacing: .08em; background: var(--brand-lime); color: var(--text-on-accent); padding: 3px 7px; border-radius: 5px; }
+#profiles .wl-pcard h3 { font-family: var(--font-display); font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
+#profiles .wl-pcard__m { color: var(--text-3); font-size: .8rem; }
+#profiles .wl-tag { align-self: flex-start; font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; }
+#profiles .wl-tag--warn { color: #F0A04B; background: rgba(240,160,75,.12); border: 1px solid rgba(240,160,75,.35); }
+#profiles .wl-recent { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+#profiles .wl-recent li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: .9rem; min-width: 0; }
+#profiles .wl-recent a { text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+#profiles .wl-recent time { color: var(--text-3); font-size: .78rem; white-space: nowrap; }
+#profiles .wl-letters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+#profiles .wl-letters a { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text-2); font-size: .82rem; font-weight: 600; text-decoration: none; }
+#profiles .wl-letters a:hover, #profiles .wl-letters a:focus-visible { border-color: var(--brand-lime); color: var(--brand-lime); outline: none; }
+#profiles .wl-az { column-count: 3; column-gap: 32px; }
+#profiles .wl-az h3 { font-family: var(--font-display); font-size: .85rem; color: var(--brand-lime); letter-spacing: .1em; margin: 16px 0 4px; break-after: avoid; scroll-margin-top: 96px; }
+#profiles .wl-az h3:first-child { margin-top: 0; }
+#profiles .wl-az li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .9rem; break-inside: avoid; }
+#profiles .wl-az li a { text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+#profiles .wl-az li a:hover, #profiles .wl-az li a:focus-visible { color: var(--brand-lime); outline: none; }
+#profiles .wl-az li small { color: var(--text-3); font-size: .78rem; }
+#profiles .wl-az .wl-stars { font-size: .72rem; }
+@media (max-width: 980px) { #profiles .wl-wall { grid-template-columns: repeat(3, 1fr); } #profiles .wl-az { column-count: 2; } }
+@media (max-width: 640px) { #profiles .wl-wall { grid-template-columns: repeat(2, 1fr); gap: 10px; } #profiles .wl-recent { grid-template-columns: 1fr; } #profiles .wl-az { column-count: 1; } #profiles .wl-pcard h3 { font-size: .92rem; } }
+</style>
 </head>
 <body>
 
@@ -271,13 +309,16 @@
       <p class="eyebrow reveal"><i class="fa-solid fa-user-shield"></i> OFFICIAL REWARD NOTICES &middot; VERIFIED &middot; HUMAN-APPROVED</p>
       <h1 class="reveal">The <span>Wanted</span> List.</h1>
       <p class="wl-sub reveal">Public reward notices from governments and international bodies, collected, double-sourced and approved by a person before they ever reach the map.</p>
-      <div class="wl-posters" aria-hidden="true">
-        <div class="wl-poster reveal"><div class="wl-poster__tag">WANTED &middot; SAMPLE</div><div class="wl-poster__photo"><i class="fa-solid fa-user-secret"></i></div><h3>Profile Name</h3><span class="wl-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star off"></i><i class="fa-solid fa-star off"></i><i class="fa-solid fa-star off"></i></span><div class="wl-reward">$500,000</div><small>COUNTRY-LEVEL PIN &middot; ISSUER: DEMO</small></div>
-        <div class="wl-poster reveal"><div class="wl-poster__tag">WANTED &middot; SAMPLE</div><div class="wl-poster__photo"><i class="fa-solid fa-user-secret"></i></div><h3>Profile Name</h3><span class="wl-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star off"></i></span><div class="wl-reward">$5,000,000</div><small>COUNTRY-LEVEL PIN &middot; ISSUER: DEMO</small></div>
-        <div class="wl-poster reveal"><div class="wl-poster__tag">WANTED &middot; SAMPLE</div><div class="wl-poster__photo"><i class="fa-solid fa-user-secret"></i></div><h3>Profile Name</h3><span class="wl-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star off"></i><i class="fa-solid fa-star off"></i></span><div class="wl-reward">$1,500,000</div><small>COUNTRY-LEVEL PIN &middot; ISSUER: DEMO</small></div>
-      </div>
-      <p class="fx-mono" style="font-size:.7rem;color:var(--text-3);margin-top:14px;">Layout illustration. These sample cards are not real people.</p>
-      <div class="pa-ctas" style="justify-content:center;margin-top:26px;"><a href="app.html" class="btn btn--primary btn--lg magnetic">Open the list <i class="fa-solid fa-arrow-right"></i></a><a href="#stars" class="btn btn--outline btn--lg">How stars are earned</a></div>
+      <div class="pa-ctas" style="justify-content:center;margin-top:26px;"><a href="#profiles" class="btn btn--primary btn--lg magnetic">Browse the profiles <i class="fa-solid fa-arrow-down"></i></a><a href="#stars" class="btn btn--outline btn--lg">How stars are earned</a></div>
+    </div>
+  </section>
+
+  <section id="profiles" data-accent="gold" class="fx-tight">
+    <div class="fx-wrap">
+      <div class="fx-center" style="margin-bottom:8px;"><p class="eyebrow">THE PROFILES</p><h2 class="fx-h2">Published reward notices</h2><p class="fx-lede">Every profile below has at least two verified sources and was approved by a person. Select one to open it on the <a href="conflict-map.html">Conflict Map</a>. A reward notice is a request for information by the issuing authority, not a finding of guilt.</p></div>
+      <!--WL:SSR:START-->
+      <p class="fx-muted fx-center">The profile list appears here after the next publish.</p>
+      <!--WL:SSR:END-->
     </div>
   </section>
 

@@ -53,7 +53,14 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); state.modified = r.headers.get('last-modified') || ''; return r.json(); })
       .then(function (j) { state.all = (j && j.profiles) || []; state.loaded = true; state.at = Date.now(); })
       .catch(function () { if (firstTime) { state.all = []; state.loaded = true; } })
-      .then(function () { state.loading = false; fillIssuerFilter(); addMapLayer(); render(); });
+      .then(function () { state.loading = false; fillIssuerFilter(); addMapLayer(); render(); openPending(); });
+  }
+  // Deep link from the Wanted List page: conflict_map.html?bounty=<profile id> opens the panel on that profile once the list has loaded.
+  function openPending() {
+    var id = state.pending;
+    if (!id) return;
+    state.pending = '';
+    if (state.all.some(function (x) { return x.id === id; })) selectProfile(id, false);
   }
   function refreshIfStale() {
     if (state.loaded && Date.now() - state.at > STALE_MS) load(true);
@@ -314,6 +321,9 @@
       var t2 = e.target.closest('.bty-ticket');
       if (t2) selectProfile(t2.getAttribute('data-id'), true);
     });
+    var want = '';
+    try { want = new URLSearchParams(location.search).get('bounty') || ''; } catch (e) { /* old browser: no deep link */ }
+    if (/^[A-Za-z0-9\-]{6,64}$/.test(want)) { state.pending = want; openPanel(); }
   }
 
   window.SapexBounty = { init: init };
