@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/israeli-coalition-talks-shift-market-focus-to-geopolitical-and-energy-risks-20261207.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/israeli-coalition-talks-shift-market-focus-to-geopolitical-and-energy-risks-20261207-d6a2279f.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/how-elections-move-financial-markets.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
