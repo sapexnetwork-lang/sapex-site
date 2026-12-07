@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/how-elections-move-financial-markets.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/how-elections-move-financial-markets-99d1d1c7.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/eu-and-south-korea-push-for-stricter-ai-safeguards-as-global-oversight-scrutiny-20261207.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
