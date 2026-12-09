@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/fed-decision-and-quantum-debates-weigh-on-crypto-markets-near-forty-seven-thousa-20261209.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/fed-decision-and-quantum-debates-weigh-on-crypto-markets-near-forty-seven-thousa-20261209-45c05b18.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/us-charges-executive-linked-to-megaspeed-over-diverted-nvidia-ai-chips-20261209.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
