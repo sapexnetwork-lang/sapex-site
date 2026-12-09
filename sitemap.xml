@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/us-drafts-plan-to-oust-canada-from-joint-exercises-as-ottawa-shrugs-off-threat-20261209.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/us-drafts-plan-to-oust-canada-from-joint-exercises-as-ottawa-shrugs-off-threat-20261209-e7944b7f.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/fed-decision-and-quantum-debates-weigh-on-crypto-markets-near-forty-seven-thousa-20261209.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
