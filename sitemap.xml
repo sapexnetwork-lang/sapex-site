@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/us-bitcoin-etfs-draw-632-million-in-two-days-following-six-weeks-of-outflows-20261209.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/us-bitcoin-etfs-draw-632-million-in-two-days-following-six-weeks-of-outflows-20261209-a217a11d.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/iran-orders-emergency-nationwide-shutdown-as-winter-fuel-shortages-and-flu-surge-20261209.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
