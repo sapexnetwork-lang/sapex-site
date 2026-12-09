@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/bitcoin-developers-and-major-firms-advance-post-quantum-security-proposals-20261208.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/bitcoin-developers-and-major-firms-advance-post-quantum-security-proposals-20261208-06004c1a.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/afd-wins-first-german-state-government-as-siegmund-takes-power-in-saxony-anhalt-20261208.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
