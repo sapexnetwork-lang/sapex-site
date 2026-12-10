@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/ethereum-foundation-enters-war-mode-to-speed-up-quantum-security-upgrades-20261209.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/ethereum-foundation-enters-war-mode-to-speed-up-quantum-security-upgrades-20261209-3071abbb.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/fed-raises-rates-to-4-25-percent-and-signals-further-hikes-in-2027-20261209.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
