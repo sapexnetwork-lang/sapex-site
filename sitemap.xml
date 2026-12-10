@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/obamas-media-firm-partners-with-compulsion-games-for-south-of-midnight-tv-series-20261209.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/obamas-media-firm-partners-with-compulsion-games-for-south-of-midnight-tv-series-20261209-05683a19.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/france-starts-deep-strike-missile-program-to-bolster-european-defense-deterrence-20261209.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
