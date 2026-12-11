@@ -22,8 +22,9 @@
 .blog-post__hero {
     display: block;
     width: 100%;
-    max-height: 420px;
-    object-fit: cover;
+    height: auto;          /* the width/height attributes only reserve space; never let them stretch the image */
+    max-width: 100%;
+    object-fit: contain;   /* show the whole picture on phones instead of cropping the sides */
     border-radius: 14px;
     border: 1px solid var(--border, #1e2a3a);
     margin: 4px 0 28px;
@@ -464,4 +465,71 @@ main:has(> .blog-post) > .breadcrumb { padding-top: 92px; }
 @media (max-width: 640px) {
     main:has(> .blog-post) > .breadcrumb { padding-top: 84px; }
     .nav:has(#blog-auth-signedout) .nav__actions .btn { min-height: 38px; padding: 8px 16px; }
+}
+
+/* ==========================================================================
+   END-OF-ARTICLE PANEL (2026-12-11): Download PDF, share icons, disclaimer.
+   Markup comes from _end_actions_html / _share_bar_html in Social_bot.py.
+   ========================================================================== */
+.sx-endbar {
+    margin: 44px 0 0;
+    padding: 24px;
+    border: 1px solid var(--line, #372853);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(228, 233, 50, 0.05), rgba(55, 23, 119, 0.18)), var(--panel, #180F2A);
+}
+.sx-endbar__h { font-size: 1.1rem; margin: 0 0 4px; color: var(--text-1, #F5F2FC); }
+.sx-endbar__sub { margin: 0 0 20px; font-size: 0.88rem; color: var(--text-3, #998DB0); line-height: 1.5; }
+.sx-endbar__grid { display: grid; grid-template-columns: auto 1fr; gap: 18px 24px; align-items: center; }
+.sx-endbar .blog-post__actions { margin: 0; justify-content: stretch; }
+.sx-endbar .blog-pdf-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 22px;
+    font-size: 0.92rem;
+    background: var(--brand-lime, #E4E932);
+    color: #1b0b3a;
+    border-color: transparent;
+}
+.sx-endbar .blog-pdf-btn i { color: #371777; }
+.sx-endbar .blog-pdf-btn:hover { background: #eef23f; border-color: transparent; }
+.sx-endbar .blog-disclaimer { margin: 22px 0 0; }
+
+.sx-share { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.sx-share__t { font-size: 0.85rem; color: var(--text-3, #998DB0); margin-right: 4px; }
+.sx-ic {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid var(--line, #372853);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font-size: 1.05rem;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.sx-ic svg { width: 17px; height: 17px; fill: currentColor; }
+.sx-ic:hover, .sx-ic:focus-visible { transform: translateY(-2px); }
+.sx-ic--x:hover { background: #000; border-color: #fff; }
+.sx-ic--linkedin:hover { background: #0A66C2; border-color: #0A66C2; }
+.sx-ic--facebook:hover { background: #1877F2; border-color: #1877F2; }
+.sx-ic--whatsapp:hover { background: #25D366; border-color: #25D366; color: #06210f; }
+.sx-ic--telegram:hover { background: #26A5E4; border-color: #26A5E4; }
+.sx-ic--copy:hover, .sx-ic--copy.is-done { background: var(--brand-lime, #E4E932); border-color: var(--brand-lime, #E4E932); color: #1b0b3a; }
+.sx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.footer__social { margin: 0 0 10px; }
+
+@media (max-width: 640px) {
+    .sx-endbar { padding: 18px; }
+    .sx-endbar__grid { grid-template-columns: 1fr; }
+    .sx-share { flex-wrap: wrap; justify-content: space-between; gap: 10px 8px; }
+    .sx-share__t { flex: 0 0 100%; margin: 0; }
+    .sx-ic { flex: 1 1 0; width: auto; min-width: 0; height: 48px; }
 }
