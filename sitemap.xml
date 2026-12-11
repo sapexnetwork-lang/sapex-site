@@ -106,15 +106,6 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
-    <loc>https://www.sapexnexus.com/blog/uk-procurement-oversight-and-global-defense-reports-focus-on-governance-and-risk-20261211.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://www.sapexnexus.com/blog/images/uk-procurement-oversight-and-global-defense-reports-focus-on-governance-and-risk-20261211-c7598d40.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.sapexnexus.com/blog/sudan-hunger-tactics-spark-international-condemnation-as-governance-scrutiny-esc-20261211.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
