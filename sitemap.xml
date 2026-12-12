@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/bitcoin-falls-below-47-000-as-macro-pressures-20261211.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/bitcoin-falls-below-47-000-as-macro-pressures-20261211-8723c61e.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/russian-strikes-hit-ukraine-as-kyiv-bomb-20261211.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
