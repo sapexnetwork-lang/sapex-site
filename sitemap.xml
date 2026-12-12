@@ -106,6 +106,33 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/ukraine-and-russia-signal-support-for-holiday-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/ukraine-and-russia-signal-support-for-holiday-20261212-9cdf9103.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.sapexnexus.com/blog/what-is-the-risk-reward-ratio-in-trading-mxkcmwls.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://qdigrvhwvnrjznqkjltn.supabase.co/storage/v1/object/public/blog-images/1797075974060-converted-image.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.sapexnexus.com/blog/what-is-a-trading-win-rate-and-does-it-matter-mxkcitb6.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://qdigrvhwvnrjznqkjltn.supabase.co/storage/v1/object/public/blog-images/1797075783226-converted-image.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/who-is-the-most-wanted-man-how-most-wanted-lists-work-mxkcfbdl.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
