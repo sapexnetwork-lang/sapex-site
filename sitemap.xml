@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/milwaukee-mosque-attack-leaves-two-dead-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/milwaukee-mosque-attack-leaves-two-dead-20261212-533f98d5.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/ukraine-and-russia-signal-support-for-holiday-20261212.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
