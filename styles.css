@@ -784,3 +784,8 @@ body.modal-open { overflow: hidden; }
 .related__list b { display: block; color: #fff; font-family: var(--font-display); font-size: 1rem; }
 .related__list small { display: block; margin-top: 2px; color: var(--text-2); font-size: 0.85rem; line-height: 1.45; }
 @media (max-width: 759px) { .related { padding: var(--s-4) 0; } .related__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* Footer social icons (Dec 2026): seven profiles in one row; X and Threads are inline SVG because Font Awesome 6.4.0 has no icon for them */
+.footer__socials { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+.footer__social svg { width: 1em; height: 1em; fill: currentColor; }
+@media (max-width: 767px) { .footer__bottom { flex-wrap: wrap; } .footer__socials { justify-content: flex-start; } }
