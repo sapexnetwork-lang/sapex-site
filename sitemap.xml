@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/what-is-leverage-in-trading-and-how-does-it-work-mxplu25x.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/what-is-leverage-in-trading-and-how-does-it-work-mxplu25x-60f53b77.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/eth-signal-audit-november-2026.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
