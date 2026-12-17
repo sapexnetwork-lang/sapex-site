@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/do-trailing-stops-work-we-tested-them-on-a-year-of-crypto-prices-mxrsi3ez.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/do-trailing-stops-work-we-tested-them-on-a-year-of-crypto-prices-mxrsi3ez-c7dc6db7.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/does-rsi-work-we-tested-it-on-a-year-of-crypto-prices-mxrsbbvu.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
