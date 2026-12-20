@@ -106,6 +106,24 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/did-amd-really-beat-50-stocks-we-checked-the-data-mxvtl14g.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/did-amd-really-beat-50-stocks-we-checked-the-data-mxvtl14g-d8b21898.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.sapexnexus.com/blog/are-crypto-stocks-a-safer-way-to-own-bitcoin-mxvte3o4.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/are-crypto-stocks-a-safer-way-to-own-bitcoin-mxvte3o4-91d42bbe.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/is-apple-a-good-stock-pick-for-2027-we-checked-its-2026-data-mxup0tjb.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
