@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/is-tesla-stock-worth-buying-we-checked-its-year-in-numbers-mxwzan0c.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/is-tesla-stock-worth-buying-we-checked-its-year-in-numbers-mxwzan0c-e7ae67dc.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/is-ethereum-just-a-riskier-bitcoin-a-year-of-price-data-mxw4bdvo.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
