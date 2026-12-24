@@ -106,6 +106,24 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/is-amazon-stock-worth-buying-my1eh0oq.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/is-amazon-stock-worth-buying-my1eh0oq-150eefab.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.sapexnexus.com/blog/which-cryptos-finished-the-year-higher-only-6-of-91-did-my1e9ngb.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/which-cryptos-finished-the-year-higher-only-6-of-91-did-my1e9ngb-f4a43541.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/is-microsoft-stock-worth-buying-a-year-of-price-data-mxzushth.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
