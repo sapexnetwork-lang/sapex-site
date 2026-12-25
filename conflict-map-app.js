@@ -263,7 +263,8 @@ async function warSnap(name) {
 // war_events snapshots use short keys to stay small - expand them back to the column names the map uses.
 const WAR_KEY_MAP = { i: 'id', s: 'source', t: 'event_type', d: 'event_date', c: 'country_iso3', n: 'country_name',
   l: 'location_name', a: 'actor1', b: 'actor2', f: 'fatalities_est', fc: 'fatalities_confidence', y: 'latitude',
-  x: 'longitude', u: 'source_url', mc: 'method_category', mi: 'method_icon', im: 'image_url', ct: 'category' };
+  x: 'longitude', u: 'source_url', mc: 'method_category', mi: 'method_icon', im: 'image_url', ct: 'category',
+  h: 'headline', sn: 'source_name' };
 function expandWarEvent(o) {
   const r = {};
   for (const k in o) r[WAR_KEY_MAP[k] || k] = o[k];
