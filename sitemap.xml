@@ -106,6 +106,24 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/how-often-did-the-whole-crypto-market-move-together-my5j9nah.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/how-often-did-the-whole-crypto-market-move-together-my5j9nah-6ae38208.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.sapexnexus.com/blog/how-long-did-crypto-and-stocks-stay-near-their-highs-my5j3vbi.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/how-long-did-crypto-and-stocks-stay-near-their-highs-my5j3vbi-af667d2a.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/does-the-day-of-the-week-matter-in-crypto-my4nznxu.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
