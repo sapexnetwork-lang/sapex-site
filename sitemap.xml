@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/what-happened-after-a-big-one-day-drop-my63lwpl.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/what-happened-after-a-big-one-day-drop-my63lwpl-ca5543eb.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/which-shares-really-moved-together-this-year-my62x2tb.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
