@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/our-signals-counted-honestly-wins-losses-and-expiries-my8kcixz.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/our-signals-counted-honestly-wins-losses-and-expiries-my8kcixz-1b9f665b.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/did-meme-coins-fall-more-than-other-crypto-groups-my7ia3bp.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
