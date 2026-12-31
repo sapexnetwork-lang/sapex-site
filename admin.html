@@ -199,7 +199,7 @@
                     </select>
                 </div>
             </div>
-            <p class="tab-hint">Real money = NOWPayments payments. Plans you give from the Users tab are logged as admin grants with $0, so they never count as income.</p>
+            <p class="tab-hint">Real money = confirmed NOWPayments payments (USD value of the plan price). Plans you give from the Users tab are logged as admin grants with $0, so they never count as income.</p>
             <div class="stat-grid" id="revenue-stat-grid"></div>
 
             <div class="card">
@@ -209,19 +209,6 @@
                         <thead><tr><th>Month</th><th>Payments</th><th>Paying users</th><th>Revenue (USD)</th></tr></thead>
                         <tbody id="revenue-month-body"><tr><td colspan="4" class="table-empty">Loading...</td></tr></tbody>
                     </table>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Record a real payment</h3>
-                <p class="tab-hint">Use this for a NOWPayments payment that is not in the list yet. It does not change the user's plan, so set the plan in the Users tab as usual.</p>
-                <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                    <input type="text" id="rev-email" class="input-field" placeholder="User email">
-                    <select id="rev-plan" class="input-field"><option value="basic">Basic</option><option value="pro">Pro</option><option value="premium">Premium</option></select>
-                    <input type="number" id="rev-amount" class="input-field" placeholder="Amount USD" min="0" step="0.01">
-                    <input type="number" id="rev-days" class="input-field" placeholder="Days paid" value="30" min="1">
-                    <input type="date" id="rev-date" class="input-field">
-                    <button id="revenue-add-btn" class="btn-primary-small"><i class="fa-solid fa-plus"></i> Add payment</button>
                 </div>
             </div>
 

@@ -913,15 +913,29 @@ function revMoney(n) {
 async function loadRevenueTab() {
     const body = document.getElementById('revenue-month-body');
     if (!body) return;
-    const { data, error } = await sb.from('payments').select('*').order('paid_at', { ascending: false }).limit(5000);
-    if (error) {
-        body.innerHTML = `<tr><td colspan="4" class="table-empty">Could not load payments: ${escapeHtml(error.message)}. Has the payments SQL been run in Supabase?</td></tr>`;
+    // Real money: payment_history (written by the nowpayments-ipn function). Test grants: payments (admin_grant only).
+    const [grantRes, histRes] = await Promise.all([
+        sb.from('payments').select('*').eq('source', 'admin_grant').order('paid_at', { ascending: false }).limit(5000),
+        sb.from('payment_history').select('*').in('status', ['finished', 'confirmed']).order('created_at', { ascending: false }).limit(5000)
+    ]);
+    const err = grantRes.error || histRes.error;
+    if (err) {
+        body.innerHTML = `<tr><td colspan="4" class="table-empty">Could not load payments: ${escapeHtml(err.message)}. Has the payments SQL been run in Supabase?</td></tr>`;
         return;
     }
-    allPaymentsCache = data || [];
+    // payment_history can hold a payment twice (confirmed + finished): keep one row per payment_id.
+    const seen = new Set();
+    const real = (histRes.data || []).filter(h => {
+        const k = h.payment_id || ('row' + h.id);
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+    }).map(h => ({
+        id: 'h' + h.id, user_id: h.user_id, email: null, plan: h.plan,
+        amount_usd: String(h.price_currency || 'usd').toLowerCase() === 'usd' ? Number(h.price_amount || 0) : 0,
+        source: 'nowpayments', period_days: 30, paid_at: h.created_at
+    }));
+    allPaymentsCache = (grantRes.data || []).concat(real);
     document.getElementById('revenue-filter').onchange = renderRevenueTab;
-    document.getElementById('revenue-add-btn').onclick = addManualPayment;
-    if (!document.getElementById('rev-date').value) document.getElementById('rev-date').value = new Date().toISOString().slice(0, 10);
     renderRevenueTab();
 }
 
@@ -959,31 +973,11 @@ function renderRevenueTab() {
         : `<tr><td colspan="4" class="table-empty">Nothing here for this filter yet.</td></tr>`;
 
     document.getElementById('revenue-list-body').innerHTML = rows.slice(0, 200).map(p => `
-        <tr><td>${new Date(p.paid_at).toLocaleDateString()}</td><td>${escapeHtml(p.email || String(p.user_id || ''))}</td>
+        <tr><td>${new Date(p.paid_at).toLocaleDateString()}</td><td>${escapeHtml(p.email || (allUsersCache.find(u => u.id === p.user_id) || {}).email || String(p.user_id || ''))}</td>
         <td><span class="plan-badge plan-${escapeHtml(p.plan)}">${escapeHtml(p.plan)}</span></td>
         <td>${revMoney(p.amount_usd)}</td><td>${p.source === 'admin_grant' ? 'Admin grant (test)' : 'Paid (NOWPayments)'}</td></tr>`).join('');
 }
 
-async function addManualPayment() {
-    const email = document.getElementById('rev-email').value.trim().toLowerCase();
-    const amount = Number(document.getElementById('rev-amount').value);
-    const days = Number(document.getElementById('rev-days').value) || 30;
-    const date = document.getElementById('rev-date').value;
-    if (!email || !(amount > 0) || !date) { showToast('Enter the email, an amount above 0 and a date.', true); return; }
-    const { data: prof } = await sb.from('profiles').select('id').ilike('email', email).maybeSingle();
-    const { error } = await sb.from('payments').insert({
-        user_id: prof?.id || null, email, plan: document.getElementById('rev-plan').value,
-        amount_usd: amount, source: 'nowpayments', period_days: days,
-        paid_at: new Date(date + 'T12:00:00Z').toISOString(),
-        note: 'Added by hand in admin', created_by: currentAdminEmail
-    });
-    if (error) { showToast('Failed: ' + error.message, true); return; }
-    showToast('Payment recorded.');
-    logAction('payment_recorded', email, { amount_usd: amount });
-    document.getElementById('rev-email').value = '';
-    document.getElementById('rev-amount').value = '';
-    loadRevenueTab();
-}
 
 // ============================================================
 // ADS TAB
