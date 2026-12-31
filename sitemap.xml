@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/which-crypto-coins-fell-the-least-this-year-2026-mybthv8g.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/which-crypto-coins-fell-the-least-this-year-2026-mybthv8g-69934a4f.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/which-countries-show-up-most-in-cyberattack-news-mybsdco1.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
