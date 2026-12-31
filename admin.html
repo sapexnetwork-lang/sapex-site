@@ -101,6 +101,9 @@
             <a href="#" class="nav-item" data-tab="comments">
                 <i class="fa-solid fa-comments"></i><span>Comments</span>
             </a>
+            <a href="#" class="nav-item" data-tab="revenue">
+                <i class="fa-solid fa-coins"></i><span>Revenue</span>
+            </a>
             <a href="#" class="nav-item" data-tab="admins" id="nav-admins" style="display:none;">
                 <i class="fa-solid fa-user-shield"></i><span>Admin Access</span>
             </a>
@@ -181,6 +184,52 @@
                     <h3>Traffic Sources (30 days)</h3>
                     <div id="top-referrers-list"></div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===================== REVENUE TAB ===================== -->
+        <section class="admin-tab" id="tab-revenue">
+            <div class="tab-header">
+                <h1>Revenue</h1>
+                <div class="tab-actions">
+                    <select id="revenue-filter" class="input-field">
+                        <option value="real">Real money only</option>
+                        <option value="grants">Admin-granted (test) only</option>
+                        <option value="all">Everything</option>
+                    </select>
+                </div>
+            </div>
+            <p class="tab-hint">Real money = NOWPayments payments. Plans you give from the Users tab are logged as admin grants with $0, so they never count as income.</p>
+            <div class="stat-grid" id="revenue-stat-grid"></div>
+
+            <div class="card">
+                <h3>By month</h3>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead><tr><th>Month</th><th>Payments</th><th>Paying users</th><th>Revenue (USD)</th></tr></thead>
+                        <tbody id="revenue-month-body"><tr><td colspan="4" class="table-empty">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Record a real payment</h3>
+                <p class="tab-hint">Use this for a NOWPayments payment that is not in the list yet. It does not change the user's plan, so set the plan in the Users tab as usual.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <input type="text" id="rev-email" class="input-field" placeholder="User email">
+                    <select id="rev-plan" class="input-field"><option value="basic">Basic</option><option value="pro">Pro</option><option value="premium">Premium</option></select>
+                    <input type="number" id="rev-amount" class="input-field" placeholder="Amount USD" min="0" step="0.01">
+                    <input type="number" id="rev-days" class="input-field" placeholder="Days paid" value="30" min="1">
+                    <input type="date" id="rev-date" class="input-field">
+                    <button id="revenue-add-btn" class="btn-primary-small"><i class="fa-solid fa-plus"></i> Add payment</button>
+                </div>
+            </div>
+
+            <div class="card" style="padding:0;overflow-x:auto;">
+                <table class="admin-table">
+                    <thead><tr><th>Date</th><th>User</th><th>Plan</th><th>Amount</th><th>Type</th></tr></thead>
+                    <tbody id="revenue-list-body"></tbody>
+                </table>
             </div>
         </section>
 

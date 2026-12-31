@@ -120,6 +120,7 @@ function grantAdminAccess(email, role) {
     loadConflictMapTab();      // 🗺️ NEW — territory zones / casualty reports editor
     loadBotDataTab();          // 🗄️ NEW — hide/delete/edit items of the bot data that lives on the VPS
     loadCommentsTab();         // 💬 NEW — approve / feature / delete rating comments
+    loadRevenueTab();          // 💰 NEW — subscribers + real income (admin grants kept separate)
     if (role === 'super_admin') loadAdminsTab();
 
     refreshLiveVisitorCount();
@@ -857,6 +858,14 @@ async function updateUserPlan(userId, newPlan) {
         const oldPlan = cached?.plan_tier || 'free';
         if (cached) { cached.plan_tier = newPlan; cached.subscription_expiry = payload.subscription_expiry; }
         logAction('plan_change', cached?.email || userId, { from: oldPlan, to: newPlan });
+        // Every paid plan given from here is an admin grant: $0, never counted as real income.
+        if (['basic', 'pro', 'premium'].includes(newPlan)) {
+            sb.from('payments').insert({
+                user_id: userId, email: cached?.email || null, plan: newPlan, amount_usd: 0,
+                source: 'admin_grant', period_days: 30, paid_at: new Date().toISOString(),
+                note: 'Granted from admin Users tab', created_by: currentAdminEmail
+            }).then(() => loadRevenueTab()).catch(() => {});
+        }
     }
 }
 
@@ -890,6 +899,90 @@ function exportUsersCsv() {
     a.href = URL.createObjectURL(blob);
     a.download = `sapex_users_${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
+}
+
+// ============================================================
+// REVENUE TAB (reads the `payments` table; admin_grant rows are $0 test grants)
+// ============================================================
+let allPaymentsCache = [];
+
+function revMoney(n) {
+    return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+async function loadRevenueTab() {
+    const body = document.getElementById('revenue-month-body');
+    if (!body) return;
+    const { data, error } = await sb.from('payments').select('*').order('paid_at', { ascending: false }).limit(5000);
+    if (error) {
+        body.innerHTML = `<tr><td colspan="4" class="table-empty">Could not load payments: ${escapeHtml(error.message)}. Has the payments SQL been run in Supabase?</td></tr>`;
+        return;
+    }
+    allPaymentsCache = data || [];
+    document.getElementById('revenue-filter').onchange = renderRevenueTab;
+    document.getElementById('revenue-add-btn').onclick = addManualPayment;
+    if (!document.getElementById('rev-date').value) document.getElementById('rev-date').value = new Date().toISOString().slice(0, 10);
+    renderRevenueTab();
+}
+
+function renderRevenueTab() {
+    const mode = document.getElementById('revenue-filter').value;
+    const rows = allPaymentsCache.filter(p =>
+        mode === 'all' ? true : mode === 'grants' ? p.source === 'admin_grant' : p.source !== 'admin_grant');
+    const who = p => p.user_id || p.email || p.id;
+    const now = Date.now();
+    const monthKey = d => new Date(d).toISOString().slice(0, 7);
+    const thisMonth = new Date().toISOString().slice(0, 7);
+    const thisYear = new Date().toISOString().slice(0, 4);
+
+    const active = new Set(rows.filter(p => new Date(p.paid_at).getTime() + (p.period_days || 30) * 86400000 > now).map(who));
+    const everPaid = new Set(rows.map(who));
+    const sum = list => list.reduce((s, p) => s + Number(p.amount_usd || 0), 0);
+    const monthRows = rows.filter(p => monthKey(p.paid_at) === thisMonth);
+    const yearRows = rows.filter(p => monthKey(p.paid_at).slice(0, 4) === thisYear);
+    const label = mode === 'grants' ? 'Granted' : 'Subscribers';
+
+    document.getElementById('revenue-stat-grid').innerHTML = `
+        <div class="stat-box"><div class="stat-label">${label} active now</div><div class="stat-value">${active.size}</div><div class="stat-sub">${everPaid.size} ever</div></div>
+        <div class="stat-box"><div class="stat-label">This month</div><div class="stat-value">${revMoney(sum(monthRows))}</div><div class="stat-sub">${monthRows.length} payments</div></div>
+        <div class="stat-box"><div class="stat-label">This year</div><div class="stat-value">${revMoney(sum(yearRows))}</div><div class="stat-sub">${yearRows.length} payments</div></div>
+        <div class="stat-box"><div class="stat-label">All time</div><div class="stat-value">${revMoney(sum(rows))}</div><div class="stat-sub">${rows.length} payments</div></div>`;
+
+    const byMonth = {};
+    rows.forEach(p => {
+        const k = monthKey(p.paid_at);
+        (byMonth[k] = byMonth[k] || []).push(p);
+    });
+    const keys = Object.keys(byMonth).sort().reverse();
+    document.getElementById('revenue-month-body').innerHTML = keys.length
+        ? keys.map(k => `<tr><td>${k}</td><td>${byMonth[k].length}</td><td>${new Set(byMonth[k].map(who)).size}</td><td>${revMoney(sum(byMonth[k]))}</td></tr>`).join('')
+        : `<tr><td colspan="4" class="table-empty">Nothing here for this filter yet.</td></tr>`;
+
+    document.getElementById('revenue-list-body').innerHTML = rows.slice(0, 200).map(p => `
+        <tr><td>${new Date(p.paid_at).toLocaleDateString()}</td><td>${escapeHtml(p.email || String(p.user_id || ''))}</td>
+        <td><span class="plan-badge plan-${escapeHtml(p.plan)}">${escapeHtml(p.plan)}</span></td>
+        <td>${revMoney(p.amount_usd)}</td><td>${p.source === 'admin_grant' ? 'Admin grant (test)' : 'Paid (NOWPayments)'}</td></tr>`).join('');
+}
+
+async function addManualPayment() {
+    const email = document.getElementById('rev-email').value.trim().toLowerCase();
+    const amount = Number(document.getElementById('rev-amount').value);
+    const days = Number(document.getElementById('rev-days').value) || 30;
+    const date = document.getElementById('rev-date').value;
+    if (!email || !(amount > 0) || !date) { showToast('Enter the email, an amount above 0 and a date.', true); return; }
+    const { data: prof } = await sb.from('profiles').select('id').ilike('email', email).maybeSingle();
+    const { error } = await sb.from('payments').insert({
+        user_id: prof?.id || null, email, plan: document.getElementById('rev-plan').value,
+        amount_usd: amount, source: 'nowpayments', period_days: days,
+        paid_at: new Date(date + 'T12:00:00Z').toISOString(),
+        note: 'Added by hand in admin', created_by: currentAdminEmail
+    });
+    if (error) { showToast('Failed: ' + error.message, true); return; }
+    showToast('Payment recorded.');
+    logAction('payment_recorded', email, { amount_usd: amount });
+    document.getElementById('rev-email').value = '';
+    document.getElementById('rev-amount').value = '';
+    loadRevenueTab();
 }
 
 // ============================================================
