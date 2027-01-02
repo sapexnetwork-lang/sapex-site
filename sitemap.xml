@@ -106,6 +106,15 @@
   <!-- Individual blog articles — auto-managed by Social_bot.py, do not edit by hand -->
   <!-- BOT_BLOG_SITEMAP_START -->
   <url>
+    <loc>https://www.sapexnexus.com/blog/which-stocks-move-with-bitcoin-we-checked-50-shares-mydzmttn.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sapexnexus.com/blog/images/which-stocks-move-with-bitcoin-we-checked-50-shares-mydzmttn-583ec78b.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.sapexnexus.com/blog/which-countries-appear-most-in-conflict-news-mycjk8qr.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
